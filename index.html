@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Precision PDF Utility</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+  * { font-family: 'DM Sans', sans-serif; }
+  code, .mono { font-family: 'DM Mono', monospace; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    display: inline-block; line-height: 1;
+    text-transform: none; letter-spacing: normal;
+    word-wrap: normal; white-space: nowrap; direction: ltr;
+  }
+  .tab-btn.active { background: #003d9b; color: white; }
+  .tab-btn { transition: all .2s; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .toggle-checked { background: #003d9b !important; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spin { animation: spin 1s linear infinite; }
+  @keyframes pulse-bar { 0%,100%{opacity:1} 50%{opacity:.5} }
+  .pulse-bar { animation: pulse-bar 1.5s ease-in-out infinite; }
+  .log-ok    { color: #16a34a; }
+  .log-error { color: #dc2626; }
+  .log-warn  { color: #d97706; }
+  .log-info  { color: #374151; }
+  #log-container { scrollbar-width: thin; }
+</style>
+<script>
+  tailwind.config = {
+    theme: { extend: { colors: {
+      primary: "#003d9b", "primary-dark": "#0040a2",
+      surface: "#faf9ff", "surface-low": "#f1f3ff",
+      border: "#c3c6d6", muted: "#737685",
+    }}}
+  }
+</script>
+</head>
+<body class="bg-[#F4F5F7] text-gray-800 min-h-screen">
+
+<!-- TOP NAV -->
+<nav class="fixed top-0 w-full z-50 bg-white border-b border-gray-200 h-16 flex items-center justify-between px-6 shadow-sm">
+  <div class="flex items-center gap-3">
+    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+      <span class="material-symbols-outlined text-white text-[18px]">picture_as_pdf</span>
+    </div>
+    <span class="text-base font-bold text-gray-900 tracking-tight">Precision PDF Utility</span>
+  </div>
+  <div class="flex items-center gap-1">
+    <button class="p-2 text-gray-400 hover:bg-gray-50 rounded-lg transition-colors">
+      <span class="material-symbols-outlined text-[20px]">help</span>
+    </button>
+    <button class="p-2 text-gray-400 hover:bg-gray-50 rounded-lg transition-colors">
+      <span class="material-symbols-outlined text-[20px]">account_circle</span>
+    </button>
+  </div>
+</nav>
+
+<!-- SIDEBAR -->
+<aside class="fixed left-0 top-16 w-[220px] h-[calc(100vh-64px)] border-r border-gray-200 bg-[#F4F5F7] flex flex-col py-4 z-40">
+  <div class="px-5 mb-5">
+    <p class="text-[10px] font-bold uppercase tracking-widest text-primary">Navigation</p>
+    <p class="text-[10px] text-gray-400 mt-0.5">Pasos del proceso</p>
+  </div>
+  <nav class="flex-1 space-y-0.5 px-2">
+    <button onclick="goTab('files')" class="tab-btn active w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium" id="tab-files">
+      <span class="material-symbols-outlined text-[18px]">upload_file</span> Archivos
+    </button>
+    <button onclick="goTab('config')" class="tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium text-gray-600 hover:bg-gray-200" id="tab-config">
+      <span class="material-symbols-outlined text-[18px]">settings_suggest</span> Configuración
+    </button>
+    <button onclick="goTab('process')" class="tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium text-gray-600 hover:bg-gray-200" id="tab-process">
+      <span class="material-symbols-outlined text-[18px]">play_circle</span> Procesar
+    </button>
+  </nav>
+  <div class="px-2 border-t border-gray-200 pt-3 mt-auto">
+    <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium text-gray-600 hover:bg-gray-200">
+      <span class="material-symbols-outlined text-[18px]">settings</span> Ajustes
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="ml-[220px] mt-16 p-8 min-h-[calc(100vh-64px)]">
+<div class="max-w-4xl mx-auto">
+
+  <!-- ══ TAB 1: ARCHIVOS ══════════════════════════════════════ -->
+  <div class="tab-content active" id="content-files">
+    <header class="mb-8">
+      <h1 class="text-2xl font-bold text-gray-900">Selección de Archivos</h1>
+      <p class="text-sm text-gray-500 mt-1">Indica la carpeta donde están tus PDFs escaneados.</p>
+    </header>
+
+    <!-- Carpeta de entrada -->
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 mb-6">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="material-symbols-outlined text-primary">folder_open</span>
+        <h2 class="font-semibold text-gray-800">Carpeta de PDFs</h2>
+      </div>
+      <div class="flex gap-2">
+        <input id="input-carpeta" type="text" placeholder="Haz clic en Explorar para seleccionar la carpeta..."
+          class="flex-1 bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 mono"
+          value="" readonly/>
+        <button onclick="browseFolder()" class="bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-primary-dark transition-colors flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">folder_open</span> Explorar
+        </button>
+      </div>
+      <p id="scan-error" class="text-red-500 text-xs mt-2 hidden"></p>
+    </div>
+
+    <!-- Carpeta de salida -->
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 mb-6">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="material-symbols-outlined text-primary">save_alt</span>
+        <h2 class="font-semibold text-gray-800">Carpeta de salida</h2>
+      </div>
+      <div class="flex gap-2">
+        <input id="input-salida" type="text" placeholder="Haz clic en Explorar para elegir donde guardar el resultado..."
+          class="flex-1 bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 mono"
+          value="" readonly/>
+        <button onclick="browseSalida()" class="bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-primary-dark transition-colors flex items-center gap-2 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[18px]">save</span> Explorar
+        </button>
+      </div>
+      <p id="salida-ok" class="text-green-600 text-xs mt-2 hidden">Carpeta de salida seleccionada</p>
+    </div>
+
+    <!-- Lista de archivos -->
+    <div id="file-list-section" class="hidden">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-semibold text-gray-800 flex items-center gap-2">
+          Archivos encontrados
+          <span id="file-count" class="text-xs bg-blue-100 text-primary px-2 py-0.5 rounded-full font-semibold">0</span>
+        </h3>
+        <span id="file-size" class="text-xs text-gray-400"></span>
+      </div>
+      <div id="file-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 max-h-72 overflow-y-auto pr-1"></div>
+    </div>
+
+    <div class="flex justify-end mt-8">
+      <button onclick="goTab('config')" class="bg-primary text-white px-8 py-3 rounded-lg font-semibold flex items-center gap-2 hover:bg-primary-dark transition-colors shadow-md">
+        Siguiente <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ TAB 2: CONFIGURACIÓN ═════════════════════════════════ -->
+  <div class="tab-content" id="content-config">
+    <header class="mb-8">
+      <h1 class="text-2xl font-bold text-gray-900">Configuración</h1>
+      <p class="text-sm text-gray-500 mt-1">Ajusta las opciones de procesamiento y salida.</p>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- Carpeta de salida - referencia al paso 1 -->
+      <div class="bg-blue-50 rounded-xl border border-blue-200 p-6 flex items-center gap-4">
+        <span class="material-symbols-outlined text-primary text-3xl">save_alt</span>
+        <div>
+          <h2 class="font-semibold text-gray-800">Archivo de salida</h2>
+          <p id="salida-preview" class="text-xs text-gray-500 mt-0.5 mono">Seleccionado en el Paso 1</p>
+        </div>
+        <button onclick="goTab('files')" class="ml-auto text-xs text-primary font-semibold hover:underline">Cambiar</button>
+      </div>
+
+      <!-- DPI -->
+      <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="material-symbols-outlined text-primary">high_quality</span>
+          <h2 class="font-semibold text-gray-800">Calidad OCR (DPI)</h2>
+        </div>
+        <div class="flex items-center gap-4">
+          <input id="input-dpi" type="range" min="72" max="600" value="300" step="50"
+            oninput="document.getElementById('dpi-val').textContent=this.value"
+            class="flex-1 accent-primary"/>
+          <span id="dpi-val" class="mono text-primary font-bold text-lg w-12 text-center">300</span>
+        </div>
+        <div class="flex justify-between text-[10px] text-gray-400 mt-1">
+          <span>72 (rápido)</span><span>300 (recomendado)</span><span>600 (lento)</span>
+        </div>
+      </div>
+
+      <!-- Idioma -->
+      <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="material-symbols-outlined text-primary">language</span>
+          <h2 class="font-semibold text-gray-800">Idioma del documento</h2>
+        </div>
+        <select id="input-idioma" class="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30">
+          <option value="spa">Español</option>
+          <option value="eng">Inglés</option>
+          <option value="spa+eng">Español + Inglés</option>
+          <option value="fra">Francés</option>
+          <option value="por">Portugués</option>
+        </select>
+      </div>
+
+      <!-- Orientación -->
+      <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="material-symbols-outlined text-primary">screen_rotation</span>
+          <h2 class="font-semibold text-gray-800">Orientación final</h2>
+        </div>
+        <div class="flex gap-3">
+          <button onclick="selectOrientacion('landscape')" id="btn-landscape"
+            class="flex-1 border-2 border-primary bg-primary/5 rounded-lg p-3 text-center transition-all">
+            <span class="material-symbols-outlined text-primary text-2xl block mb-1">crop_landscape</span>
+            <span class="text-xs font-semibold text-primary">Horizontal</span>
+          </button>
+          <button onclick="selectOrientacion('portrait')" id="btn-portrait"
+            class="flex-1 border-2 border-gray-200 rounded-lg p-3 text-center transition-all hover:border-primary/50">
+            <span class="material-symbols-outlined text-gray-400 text-2xl block mb-1">crop_portrait</span>
+            <span class="text-xs font-semibold text-gray-400">Vertical</span>
+          </button>
+          <button onclick="selectOrientacion('auto')" id="btn-auto"
+            class="flex-1 border-2 border-gray-200 rounded-lg p-3 text-center transition-all hover:border-primary/50">
+            <span class="material-symbols-outlined text-gray-400 text-2xl block mb-1">auto_fix_high</span>
+            <span class="text-xs font-semibold text-gray-400">Auto</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Opciones -->
+      <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 col-span-1 lg:col-span-2">
+        <div class="flex items-center gap-2 mb-5">
+          <span class="material-symbols-outlined text-primary">tune</span>
+          <h2 class="font-semibold text-gray-800">Funciones automáticas</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-100">
+            <div>
+              <p class="text-sm font-semibold text-gray-800">Aplicar OCR</p>
+              <p class="text-xs text-gray-400">Convierte imágenes a texto real y buscable</p>
+            </div>
+            <button onclick="toggleSwitch('ocr')" id="sw-ocr" class="toggle-checked w-11 h-6 rounded-full relative transition-colors" style="background:#003d9b">
+              <span class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform translate-x-5" id="sw-ocr-knob"></span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-100">
+            <div>
+              <p class="text-sm font-semibold text-gray-800">Enderezar páginas</p>
+              <p class="text-xs text-gray-400">Corrige inclinación de páginas escaneadas</p>
+            </div>
+            <button onclick="toggleSwitch('deskew')" id="sw-deskew" class="toggle-checked w-11 h-6 rounded-full relative transition-colors" style="background:#003d9b">
+              <span class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform translate-x-5" id="sw-deskew-knob"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-between mt-8">
+      <button onclick="goTab('files')" class="border border-gray-300 text-gray-600 px-6 py-2.5 rounded-lg font-semibold hover:bg-gray-100 transition-colors flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span> Atrás
+      </button>
+      <button onclick="goTab('process')" class="bg-primary text-white px-8 py-3 rounded-lg font-semibold flex items-center gap-2 hover:bg-primary-dark transition-colors shadow-md">
+        Procesar <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ TAB 3: PROCESAR ══════════════════════════════════════ -->
+  <div class="tab-content" id="content-process">
+    <header class="mb-8">
+      <h1 class="text-2xl font-bold text-gray-900">Procesamiento</h1>
+      <p class="text-sm text-gray-500 mt-1">Ejecuta el OCR, enderezado y unión de todos los PDFs.</p>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- Resumen + Botón -->
+      <div class="lg:col-span-1">
+        <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden mb-4">
+          <div class="bg-primary h-24 flex items-center justify-center">
+            <span class="material-symbols-outlined text-white text-5xl" id="summary-icon">task</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-semibold text-gray-800 mb-4">Resumen</h3>
+            <div class="space-y-2.5 text-sm">
+              <div class="flex justify-between border-b border-gray-100 pb-2">
+                <span class="text-gray-500">PDFs</span>
+                <span class="font-semibold" id="sum-files">—</span>
+              </div>
+              <div class="flex justify-between border-b border-gray-100 pb-2">
+                <span class="text-gray-500">Tamaño</span>
+                <span class="font-semibold" id="sum-size">—</span>
+              </div>
+              <div class="flex justify-between border-b border-gray-100 pb-2">
+                <span class="text-gray-500">Idioma</span>
+                <span class="font-semibold" id="sum-lang">Español</span>
+              </div>
+              <div class="flex justify-between border-b border-gray-100 pb-2">
+                <span class="text-gray-500">DPI</span>
+                <span class="font-semibold" id="sum-dpi">300</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-500">Orientación</span>
+                <span class="font-semibold" id="sum-orient">Horizontal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="startProcessing()" id="btn-start"
+          class="w-full bg-primary text-white py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-primary-dark transition-all shadow-lg">
+          <span class="material-symbols-outlined" id="btn-start-icon">play_circle</span>
+          <span id="btn-start-text">Iniciar Procesamiento</span>
+        </button>
+
+        <button onclick="downloadResult()" id="btn-download"
+          class="hidden w-full mt-3 bg-green-600 text-white py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-green-700 transition-all shadow-lg">
+          <span class="material-symbols-outlined">download</span> Descargar PDF
+        </button>
+      </div>
+
+      <!-- Log + Progreso -->
+      <div class="lg:col-span-2">
+        <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-5 h-full flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-semibold text-gray-800 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-[20px]">terminal</span>
+              Registro
+            </h3>
+            <span id="status-badge" class="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">En espera</span>
+          </div>
+
+          <!-- Barra de progreso -->
+          <div class="mb-4">
+            <div class="flex justify-between text-xs text-gray-400 mb-1">
+              <span id="progress-label">0 / 0 archivos</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="w-full bg-gray-100 rounded-full h-2 overflow-hidden">
+              <div id="progress-bar" class="bg-primary h-2 rounded-full transition-all duration-500" style="width:0%"></div>
+            </div>
+            <p id="current-file" class="text-[11px] text-gray-400 mt-1 mono truncate"></p>
+          </div>
+
+          <!-- Log output -->
+          <div id="log-container" class="flex-1 bg-gray-950 rounded-lg p-3 overflow-y-auto min-h-[240px] max-h-[380px]">
+            <p class="text-gray-500 text-xs">Esperando inicio...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-start mt-6">
+      <button onclick="goTab('config')" class="border border-gray-300 text-gray-600 px-6 py-2.5 rounded-lg font-semibold hover:bg-gray-100 transition-colors flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span> Atrás
+      </button>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer class="fixed bottom-0 w-full z-50 bg-white border-t border-gray-200 h-12 flex items-center justify-between px-8">
+  <span class="text-[10px] uppercase tracking-widest text-gray-400">Precision PDF Utility © 2025</span>
+  <div class="flex items-center gap-6">
+    <span class="text-[10px] uppercase tracking-widest text-gray-400" id="footer-status">Listo</span>
+  </div>
+</footer>
+
+<script>
+// ── Estado ──────────────────────────────────────────────────────
+let orientacion = 'landscape';
+let switches = { ocr: true, deskew: true };
+let fileData = { total: 0, size: 0 };
+let pollInterval = null;
+let logCount = 0;
+
+// ── Tabs ────────────────────────────────────────────────────────
+function goTab(name) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active','bg-primary','text-white'));
+  document.getElementById('content-' + name).classList.add('active');
+  const btn = document.getElementById('tab-' + name);
+  btn.classList.add('active');
+  if (name === 'process') updateSummary();
+}
+
+// ── Explorar archivo de salida ───────────────────────────────────
+async function browseSalida() {
+  try {
+    const res = await fetch('/api/browse-save');
+    const data = await res.json();
+    if (data.ruta) {
+      document.getElementById('input-salida').value = data.ruta;
+      const prev = document.getElementById('salida-preview');
+      if (prev) prev.textContent = data.ruta;
+      const ok = document.getElementById('salida-ok');
+      if (ok) ok.classList.remove('hidden');
+    }
+  } catch(e) {
+    alert('Error al abrir el diálogo de guardado.');
+  }
+}
+
+// ── Explorar carpeta (abre diálogo nativo de Windows) ───────────
+async function browseFolder() {
+  const errEl = document.getElementById('scan-error');
+  errEl.classList.add('hidden');
+
+  try {
+    // 1. Abre el diálogo de selección de carpeta via Flask+tkinter
+    const res = await fetch('/api/browse-folder');
+    const data = await res.json();
+    if (data.error || !data.carpeta) {
+      errEl.textContent = data.error || 'No se seleccionó ninguna carpeta.';
+      errEl.classList.remove('hidden');
+      return;
+    }
+
+    // 2. Pone la ruta en el campo y escanea automáticamente
+    document.getElementById('input-carpeta').value = data.carpeta;
+    await scanFolder(data.carpeta);
+
+  } catch(e) {
+    errEl.textContent = 'Error al abrir el explorador.';
+    errEl.classList.remove('hidden');
+  }
+}
+
+// ── Escanear carpeta ────────────────────────────────────────────
+async function scanFolder(carpetaParam) {
+  const carpeta = carpetaParam || document.getElementById('input-carpeta').value.trim();
+  const errEl = document.getElementById('scan-error');
+  errEl.classList.add('hidden');
+  if (!carpeta) { errEl.textContent = 'Selecciona una carpeta primero.'; errEl.classList.remove('hidden'); return; }
+
+  try {
+    const res = await fetch('/api/scan-folder', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ carpeta })
+    });
+    const data = await res.json();
+    if (data.error) { errEl.textContent = data.error; errEl.classList.remove('hidden'); return; }
+
+    fileData = { total: data.total, size: data.total_mb };
+    document.getElementById('file-count').textContent = data.total + ' archivos';
+    document.getElementById('file-size').textContent = data.total_mb + ' MB total';
+
+    const grid = document.getElementById('file-grid');
+    grid.innerHTML = '';
+    data.archivos.forEach(f => {
+      const kb = (f.tam / 1024).toFixed(0);
+      grid.innerHTML += `
+        <div class="bg-gray-50 border border-gray-200 rounded-lg p-3 flex items-center gap-2 hover:border-primary/50 transition-colors">
+          <span class="material-symbols-outlined text-primary text-[18px]">picture_as_pdf</span>
+          <div class="overflow-hidden">
+            <p class="text-xs font-semibold truncate text-gray-800">${f.nombre}</p>
+            <p class="text-[10px] text-gray-400">${kb} KB</p>
+          </div>
+        </div>`;
+    });
+    document.getElementById('file-list-section').classList.remove('hidden');
+  } catch(e) {
+    errEl.textContent = 'Error al conectar con el servidor.';
+    errEl.classList.remove('hidden');
+  }
+}
+
+// ── Orientación ─────────────────────────────────────────────────
+function selectOrientacion(val) {
+  orientacion = val;
+  ['landscape','portrait','auto'].forEach(v => {
+    const btn = document.getElementById('btn-' + v);
+    const icon = btn.querySelector('.material-symbols-outlined');
+    const label = btn.querySelector('span:last-child');
+    if (v === val) {
+      btn.className = 'flex-1 border-2 border-primary bg-primary/5 rounded-lg p-3 text-center transition-all';
+      icon.className = 'material-symbols-outlined text-primary text-2xl block mb-1';
+      label.className = 'text-xs font-semibold text-primary';
+    } else {
+      btn.className = 'flex-1 border-2 border-gray-200 rounded-lg p-3 text-center transition-all hover:border-primary/50';
+      icon.className = 'material-symbols-outlined text-gray-400 text-2xl block mb-1';
+      label.className = 'text-xs font-semibold text-gray-400';
+    }
+  });
+}
+
+// ── Switches ────────────────────────────────────────────────────
+function toggleSwitch(name) {
+  switches[name] = !switches[name];
+  const btn = document.getElementById('sw-' + name);
+  const knob = document.getElementById('sw-' + name + '-knob');
+  if (switches[name]) {
+    btn.style.background = '#003d9b';
+    knob.style.transform = 'translateX(20px)';
+  } else {
+    btn.style.background = '#d1d5db';
+    knob.style.transform = 'translateX(0)';
+  }
+}
+
+// ── Resumen ─────────────────────────────────────────────────────
+function updateSummary() {
+  document.getElementById('sum-files').textContent = fileData.total ? fileData.total + ' PDFs' : '—';
+  document.getElementById('sum-size').textContent  = fileData.size ? fileData.size + ' MB' : '—';
+  document.getElementById('sum-dpi').textContent   = document.getElementById('input-dpi').value;
+  const langMap = {spa:'Español',eng:'Inglés','spa+eng':'Esp + Eng',fra:'Francés',por:'Portugués'};
+  document.getElementById('sum-lang').textContent  = langMap[document.getElementById('input-idioma').value] || '—';
+  const orientMap = {landscape:'Horizontal',portrait:'Vertical',auto:'Automático'};
+  document.getElementById('sum-orient').textContent = orientMap[orientacion];
+}
+
+// ── Iniciar procesamiento ────────────────────────────────────────
+async function startProcessing() {
+  const carpeta = document.getElementById('input-carpeta').value.trim();
+  const salida  = document.getElementById('input-salida').value.trim();
+  if (!carpeta) { alert('Primero selecciona la carpeta de PDFs en el paso 1.'); return; }
+  if (!salida)  { alert('Indica la ruta del archivo de salida en Configuración.'); return; }
+
+  // Reset UI
+  document.getElementById('log-container').innerHTML = '';
+  document.getElementById('progress-bar').style.width = '0%';
+  document.getElementById('progress-label').textContent = '0 / 0 archivos';
+  document.getElementById('progress-pct').textContent = '0%';
+  document.getElementById('current-file').textContent = '';
+  document.getElementById('btn-download').classList.add('hidden');
+  document.getElementById('status-badge').textContent = 'Procesando...';
+  document.getElementById('status-badge').className = 'text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full pulse-bar';
+  document.getElementById('footer-status').textContent = 'Procesando...';
+  document.getElementById('btn-start-icon').className = 'material-symbols-outlined spin';
+  document.getElementById('btn-start-icon').textContent = 'sync';
+  document.getElementById('btn-start-text').textContent = 'Procesando...';
+  document.getElementById('btn-start').disabled = true;
+  logCount = 0;
+
+  try {
+    await fetch('/api/start', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        carpeta, salida,
+        dpi: parseInt(document.getElementById('input-dpi').value),
+        idioma: document.getElementById('input-idioma').value,
+        orientacion,
+        hacer_ocr: switches.ocr,
+      })
+    });
+    pollInterval = setInterval(pollStatus, 1000);
+  } catch(e) {
+    alert('Error al conectar con el servidor.');
+  }
+}
+
+// ── Poll status ──────────────────────────────────────────────────
+async function pollStatus() {
+  try {
+    const res = await fetch('/api/status');
+    const data = await res.json();
+
+    // Log nuevas líneas
+    const logEl = document.getElementById('log-container');
+    const newLogs = data.log.slice(logCount);
+    newLogs.forEach(entry => {
+      const p = document.createElement('p');
+      p.className = `text-xs mono log-${entry.tipo || 'info'} leading-5`;
+      p.textContent = entry.msg;
+      logEl.appendChild(p);
+      logCount++;
+    });
+    logEl.scrollTop = logEl.scrollHeight;
+
+    // Progreso
+    if (data.total > 0) {
+      const pct = Math.round((data.progress / data.total) * 100);
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-label').textContent = `${data.progress} / ${data.total} archivos`;
+      document.getElementById('progress-pct').textContent = pct + '%';
+    }
+    if (data.current_file) {
+      document.getElementById('current-file').textContent = '→ ' + data.current_file;
+    }
+
+    // Terminó
+    if (data.done) {
+      clearInterval(pollInterval);
+      document.getElementById('status-badge').textContent = '✓ Completado';
+      document.getElementById('status-badge').className = 'text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full';
+      document.getElementById('footer-status').textContent = '✓ PDF generado exitosamente';
+      document.getElementById('btn-start-icon').className = 'material-symbols-outlined';
+      document.getElementById('btn-start-icon').textContent = 'check_circle';
+      document.getElementById('btn-start-text').textContent = 'Completado';
+      document.getElementById('btn-start').disabled = false;
+      document.getElementById('btn-download').classList.remove('hidden');
+      document.getElementById('summary-icon').textContent = 'check_circle';
+      document.getElementById('progress-bar').style.width = '100%';
+    }
+
+    // Error
+    if (data.error) {
+      clearInterval(pollInterval);
+      document.getElementById('status-badge').textContent = '✗ Error';
+      document.getElementById('status-badge').className = 'text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full';
+      document.getElementById('footer-status').textContent = 'Error: ' + data.error;
+      document.getElementById('btn-start-icon').className = 'material-symbols-outlined';
+      document.getElementById('btn-start-icon').textContent = 'play_circle';
+      document.getElementById('btn-start-text').textContent = 'Reintentar';
+      document.getElementById('btn-start').disabled = false;
+    }
+  } catch(e) { /* ignorar errores de red temporales */ }
+}
+
+// ── Descargar ────────────────────────────────────────────────────
+function downloadResult() {
+  window.location.href = '/api/download';
+}
+</script>
+</body>
+</html>
