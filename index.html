@@ -9,36 +9,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <style>
   * { font-family: 'DM Sans', sans-serif; }
-  code, .mono { font-family: 'DM Mono', monospace; }
+  .mono { font-family: 'DM Mono', monospace; }
   .material-symbols-outlined {
     font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
     display: inline-block; line-height: 1;
-    text-transform: none; letter-spacing: normal;
-    word-wrap: normal; white-space: nowrap; direction: ltr;
+    text-transform: none; letter-spacing: normal; white-space: nowrap;
   }
-  .tab-btn.active { background: #003d9b; color: white; }
-  .tab-btn { transition: all .2s; }
-  .tab-content { display: none; }
-  .tab-content.active { display: block; }
-  .toggle-checked { background: #003d9b !important; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .spin { animation: spin 1s linear infinite; }
-  @keyframes pulse-bar { 0%,100%{opacity:1} 50%{opacity:.5} }
-  .pulse-bar { animation: pulse-bar 1.5s ease-in-out infinite; }
-  .log-ok    { color: #16a34a; }
-  .log-error { color: #dc2626; }
-  .log-warn  { color: #d97706; }
-  .log-info  { color: #374151; }
-  #log-container { scrollbar-width: thin; }
+  .tab-btn.active { background:#003d9b; color:white; }
+  .tab-content { display:none; }
+  .tab-content.active { display:block; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .spin { animation:spin 1s linear infinite; }
+  @keyframes pulse-bar { 0%,100%{opacity:1}50%{opacity:.5} }
+  .pulse-bar { animation:pulse-bar 1.5s ease-in-out infinite; }
+  .log-ok    { color:#16a34a; }
+  .log-error { color:#dc2626; }
+  .log-warn  { color:#d97706; }
+  .log-info  { color:#9ca3af; }
 </style>
 <script>
-  tailwind.config = {
-    theme: { extend: { colors: {
-      primary: "#003d9b", "primary-dark": "#0040a2",
-      surface: "#faf9ff", "surface-low": "#f1f3ff",
-      border: "#c3c6d6", muted: "#737685",
-    }}}
-  }
+  tailwind.config = { theme:{ extend:{ colors:{
+    primary:"#003d9b","primary-dark":"#0040a2"
+  }}}}
 </script>
 </head>
 <body class="bg-[#F4F5F7] text-gray-800 min-h-screen">
@@ -49,15 +41,11 @@
     <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
       <span class="material-symbols-outlined text-white text-[18px]">picture_as_pdf</span>
     </div>
-    <span class="text-base font-bold text-gray-900 tracking-tight">Precision PDF Utility</span>
+    <span class="text-base font-bold text-gray-900">Precision PDF Utility</span>
   </div>
   <div class="flex items-center gap-1">
-    <button class="p-2 text-gray-400 hover:bg-gray-50 rounded-lg transition-colors">
-      <span class="material-symbols-outlined text-[20px]">help</span>
-    </button>
-    <button class="p-2 text-gray-400 hover:bg-gray-50 rounded-lg transition-colors">
-      <span class="material-symbols-outlined text-[20px]">account_circle</span>
-    </button>
+    <button class="p-2 text-gray-400 hover:bg-gray-50 rounded-lg"><span class="material-symbols-outlined text-[20px]">help</span></button>
+    <button class="p-2 text-gray-400 hover:bg-gray-50 rounded-lg"><span class="material-symbols-outlined text-[20px]">account_circle</span></button>
   </div>
 </nav>
 
@@ -68,13 +56,13 @@
     <p class="text-[10px] text-gray-400 mt-0.5">Pasos del proceso</p>
   </div>
   <nav class="flex-1 space-y-0.5 px-2">
-    <button onclick="goTab('files')" class="tab-btn active w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium" id="tab-files">
+    <button onclick="goTab('files')" id="tab-files" class="tab-btn active w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium">
       <span class="material-symbols-outlined text-[18px]">upload_file</span> Archivos
     </button>
-    <button onclick="goTab('config')" class="tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium text-gray-600 hover:bg-gray-200" id="tab-config">
+    <button onclick="goTab('config')" id="tab-config" class="tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium text-gray-600 hover:bg-gray-200">
       <span class="material-symbols-outlined text-[18px]">settings_suggest</span> Configuración
     </button>
-    <button onclick="goTab('process')" class="tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium text-gray-600 hover:bg-gray-200" id="tab-process">
+    <button onclick="goTab('process')" id="tab-process" class="tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium text-gray-600 hover:bg-gray-200">
       <span class="material-symbols-outlined text-[18px]">play_circle</span> Procesar
     </button>
   </nav>
@@ -89,11 +77,11 @@
 <main class="ml-[220px] mt-16 p-8 min-h-[calc(100vh-64px)]">
 <div class="max-w-4xl mx-auto">
 
-  <!-- ══ TAB 1: ARCHIVOS ══════════════════════════════════════ -->
+  <!-- TAB 1: ARCHIVOS -->
   <div class="tab-content active" id="content-files">
     <header class="mb-8">
       <h1 class="text-2xl font-bold text-gray-900">Selección de Archivos</h1>
-      <p class="text-sm text-gray-500 mt-1">Indica la carpeta donde están tus PDFs escaneados.</p>
+      <p class="text-sm text-gray-500 mt-1">Selecciona la carpeta con tus PDFs y dónde guardar el resultado.</p>
     </header>
 
     <!-- Carpeta de entrada -->
@@ -103,12 +91,19 @@
         <h2 class="font-semibold text-gray-800">Carpeta de PDFs</h2>
       </div>
       <div class="flex gap-2">
-        <input id="input-carpeta" type="text" placeholder="Haz clic en Explorar para seleccionar la carpeta..."
-          class="flex-1 bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 mono"
-          value="" readonly/>
-        <button onclick="browseFolder()" class="bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-primary-dark transition-colors flex items-center gap-2">
-          <span class="material-symbols-outlined text-[18px]">folder_open</span> Explorar
+        <input id="input-carpeta" type="text" placeholder="Selecciona una carpeta (varios PDFs) o un PDF individual..."
+          class="flex-1 bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 mono" readonly/>
+        <button onclick="browseFolder()" class="bg-primary text-white px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-primary-dark transition-colors flex items-center gap-2 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[18px]">folder_open</span> Carpeta
         </button>
+        <button onclick="browsePDF()" class="bg-gray-700 text-white px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-gray-800 transition-colors flex items-center gap-2 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[18px]">picture_as_pdf</span> PDF
+        </button>
+      </div>
+      <!-- Modo badge -->
+      <div id="mode-badge" class="hidden mt-2 flex items-center gap-2">
+        <span id="mode-icon" class="material-symbols-outlined text-[16px]"></span>
+        <span id="mode-label" class="text-xs font-semibold"></span>
       </div>
       <p id="scan-error" class="text-red-500 text-xs mt-2 hidden"></p>
     </div>
@@ -117,17 +112,16 @@
     <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 mb-6">
       <div class="flex items-center gap-2 mb-4">
         <span class="material-symbols-outlined text-primary">save_alt</span>
-        <h2 class="font-semibold text-gray-800">Carpeta de salida</h2>
+        <h2 class="font-semibold text-gray-800">Archivo de salida</h2>
       </div>
       <div class="flex gap-2">
-        <input id="input-salida" type="text" placeholder="Haz clic en Explorar para elegir donde guardar el resultado..."
-          class="flex-1 bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 mono"
-          value="" readonly/>
+        <input id="input-salida" type="text" placeholder="Haz clic en Explorar para elegir dónde guardar..."
+          class="flex-1 bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 mono" readonly/>
         <button onclick="browseSalida()" class="bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-primary-dark transition-colors flex items-center gap-2 whitespace-nowrap">
           <span class="material-symbols-outlined text-[18px]">save</span> Explorar
         </button>
       </div>
-      <p id="salida-ok" class="text-green-600 text-xs mt-2 hidden">Carpeta de salida seleccionada</p>
+      <p id="salida-ok" class="text-green-600 text-xs mt-2 hidden">✓ Archivo de salida seleccionado</p>
     </div>
 
     <!-- Lista de archivos -->
@@ -149,23 +143,23 @@
     </div>
   </div>
 
-  <!-- ══ TAB 2: CONFIGURACIÓN ═════════════════════════════════ -->
+  <!-- TAB 2: CONFIGURACIÓN -->
   <div class="tab-content" id="content-config">
     <header class="mb-8">
       <h1 class="text-2xl font-bold text-gray-900">Configuración</h1>
-      <p class="text-sm text-gray-500 mt-1">Ajusta las opciones de procesamiento y salida.</p>
+      <p class="text-sm text-gray-500 mt-1">Ajusta las opciones de procesamiento.</p>
     </header>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-      <!-- Carpeta de salida - referencia al paso 1 -->
+      <!-- Referencia salida -->
       <div class="bg-blue-50 rounded-xl border border-blue-200 p-6 flex items-center gap-4">
         <span class="material-symbols-outlined text-primary text-3xl">save_alt</span>
-        <div>
+        <div class="flex-1">
           <h2 class="font-semibold text-gray-800">Archivo de salida</h2>
           <p id="salida-preview" class="text-xs text-gray-500 mt-0.5 mono">Seleccionado en el Paso 1</p>
         </div>
-        <button onclick="goTab('files')" class="ml-auto text-xs text-primary font-semibold hover:underline">Cambiar</button>
+        <button onclick="goTab('files')" class="text-xs text-primary font-semibold hover:underline">Cambiar</button>
       </div>
 
       <!-- DPI -->
@@ -191,7 +185,7 @@
           <span class="material-symbols-outlined text-primary">language</span>
           <h2 class="font-semibold text-gray-800">Idioma del documento</h2>
         </div>
-        <select id="input-idioma" class="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30">
+        <select id="input-idioma" class="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none">
           <option value="spa">Español</option>
           <option value="eng">Inglés</option>
           <option value="spa+eng">Español + Inglés</option>
@@ -225,7 +219,7 @@
         </div>
       </div>
 
-      <!-- Opciones -->
+      <!-- Switches -->
       <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 col-span-1 lg:col-span-2">
         <div class="flex items-center gap-2 mb-5">
           <span class="material-symbols-outlined text-primary">tune</span>
@@ -237,7 +231,7 @@
               <p class="text-sm font-semibold text-gray-800">Aplicar OCR</p>
               <p class="text-xs text-gray-400">Convierte imágenes a texto real y buscable</p>
             </div>
-            <button onclick="toggleSwitch('ocr')" id="sw-ocr" class="toggle-checked w-11 h-6 rounded-full relative transition-colors" style="background:#003d9b">
+            <button onclick="toggleSwitch('ocr')" id="sw-ocr" class="w-11 h-6 rounded-full relative transition-colors" style="background:#003d9b">
               <span class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform translate-x-5" id="sw-ocr-knob"></span>
             </button>
           </div>
@@ -246,7 +240,7 @@
               <p class="text-sm font-semibold text-gray-800">Enderezar páginas</p>
               <p class="text-xs text-gray-400">Corrige inclinación de páginas escaneadas</p>
             </div>
-            <button onclick="toggleSwitch('deskew')" id="sw-deskew" class="toggle-checked w-11 h-6 rounded-full relative transition-colors" style="background:#003d9b">
+            <button onclick="toggleSwitch('deskew')" id="sw-deskew" class="w-11 h-6 rounded-full relative transition-colors" style="background:#003d9b">
               <span class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform translate-x-5" id="sw-deskew-knob"></span>
             </button>
           </div>
@@ -264,7 +258,7 @@
     </div>
   </div>
 
-  <!-- ══ TAB 3: PROCESAR ══════════════════════════════════════ -->
+  <!-- TAB 3: PROCESAR -->
   <div class="tab-content" id="content-process">
     <header class="mb-8">
       <h1 class="text-2xl font-bold text-gray-900">Procesamiento</h1>
@@ -273,7 +267,7 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-      <!-- Resumen + Botón -->
+      <!-- Resumen + Botones -->
       <div class="lg:col-span-1">
         <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden mb-4">
           <div class="bg-primary h-24 flex items-center justify-center">
@@ -312,9 +306,9 @@
           <span id="btn-start-text">Iniciar Procesamiento</span>
         </button>
 
-        <button onclick="downloadResult()" id="btn-download"
+        <button onclick="openViewer()" id="btn-review"
           class="hidden w-full mt-3 bg-green-600 text-white py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-green-700 transition-all shadow-lg">
-          <span class="material-symbols-outlined">download</span> Descargar PDF
+          <span class="material-symbols-outlined">preview</span> Revisar y corregir PDF
         </button>
       </div>
 
@@ -328,8 +322,6 @@
             </h3>
             <span id="status-badge" class="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">En espera</span>
           </div>
-
-          <!-- Barra de progreso -->
           <div class="mb-4">
             <div class="flex justify-between text-xs text-gray-400 mb-1">
               <span id="progress-label">0 / 0 archivos</span>
@@ -340,8 +332,6 @@
             </div>
             <p id="current-file" class="text-[11px] text-gray-400 mt-1 mono truncate"></p>
           </div>
-
-          <!-- Log output -->
           <div id="log-container" class="flex-1 bg-gray-950 rounded-lg p-3 overflow-y-auto min-h-[240px] max-h-[380px]">
             <p class="text-gray-500 text-xs">Esperando inicio...</p>
           </div>
@@ -362,81 +352,226 @@
 <!-- FOOTER -->
 <footer class="fixed bottom-0 w-full z-50 bg-white border-t border-gray-200 h-12 flex items-center justify-between px-8">
   <span class="text-[10px] uppercase tracking-widest text-gray-400">Precision PDF Utility © 2025</span>
-  <div class="flex items-center gap-6">
-    <span class="text-[10px] uppercase tracking-widest text-gray-400" id="footer-status">Listo</span>
-  </div>
+  <span class="text-[10px] uppercase tracking-widest text-gray-400" id="footer-status">Listo</span>
 </footer>
+
+<!-- ══ VISOR PDF MODAL ══════════════════════════════════════════ -->
+<div id="viewer-modal" class="hidden fixed inset-0 z-[100] bg-gray-950/95 flex flex-col">
+
+  <!-- Header -->
+  <div class="flex items-center justify-between px-6 py-3 bg-gray-900 border-b border-gray-700 shrink-0">
+    <div class="flex items-center gap-3">
+      <div class="w-7 h-7 bg-primary rounded-md flex items-center justify-center">
+        <span class="material-symbols-outlined text-white text-[16px]">picture_as_pdf</span>
+      </div>
+      <div>
+        <p class="text-white font-bold text-sm">Revisar y corregir PDF</p>
+        <p id="viewer-path" class="text-gray-400 text-[11px] mono truncate max-w-[500px]"></p>
+      </div>
+    </div>
+    <button onclick="closeViewer()" class="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-gray-800 transition-colors">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="flex items-center justify-between px-6 py-2.5 bg-gray-900/80 border-b border-gray-800 shrink-0 flex-wrap gap-3">
+
+    <!-- Navegación páginas -->
+    <div class="flex items-center gap-2">
+      <button onclick="loadViewerPage(viewerCurrent-1)"
+        class="bg-gray-800 hover:bg-gray-700 text-white px-3 py-1.5 rounded-lg text-sm flex items-center gap-1 transition-colors">
+        <span class="material-symbols-outlined text-[18px]">chevron_left</span> Anterior
+      </button>
+      <span class="text-white text-sm mono bg-gray-800 px-3 py-1.5 rounded-lg">
+        Pág <span id="viewer-page-num" class="font-bold text-primary">1</span> / <span id="viewer-total">0</span>
+      </span>
+      <button onclick="loadViewerPage(viewerCurrent+1)"
+        class="bg-gray-800 hover:bg-gray-700 text-white px-3 py-1.5 rounded-lg text-sm flex items-center gap-1 transition-colors">
+        Siguiente <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+      </button>
+    </div>
+
+    <!-- Rotación -->
+    <div class="flex items-center gap-2">
+      <span class="text-gray-500 text-xs uppercase tracking-widest hidden sm:block">Rotar:</span>
+      <button onclick="rotatePage(-90)" title="Rotar 90° izquierda"
+        class="bg-gray-800 hover:bg-yellow-600 text-white px-3 py-1.5 rounded-lg text-sm flex items-center gap-1 transition-colors">
+        <span class="material-symbols-outlined text-[18px]">rotate_left</span> −90°
+      </button>
+      <button onclick="rotatePage(180)" title="Voltear 180°"
+        class="bg-gray-800 hover:bg-yellow-600 text-white px-3 py-1.5 rounded-lg text-sm flex items-center gap-1 transition-colors">
+        <span class="material-symbols-outlined text-[18px]">flip</span> 180°
+      </button>
+      <button onclick="rotatePage(90)" title="Rotar 90° derecha"
+        class="bg-gray-800 hover:bg-yellow-600 text-white px-3 py-1.5 rounded-lg text-sm flex items-center gap-1 transition-colors">
+        <span class="material-symbols-outlined text-[18px]">rotate_right</span> +90°
+      </button>
+    </div>
+
+    <!-- Acciones -->
+    <div class="flex items-center gap-2">
+      <button onclick="openInExplorer()"
+        class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-1.5 rounded-lg text-sm flex items-center gap-1 transition-colors">
+        <span class="material-symbols-outlined text-[18px]">folder_open</span> Abrir carpeta
+      </button>
+      <button onclick="closeViewer()"
+        class="bg-primary hover:bg-blue-700 text-white px-5 py-1.5 rounded-lg text-sm font-bold flex items-center gap-1 transition-colors">
+        <span class="material-symbols-outlined text-[18px]">check_circle</span> Listo
+      </button>
+    </div>
+  </div>
+
+  <!-- Área de visualización -->
+  <div class="flex-1 overflow-auto flex items-start justify-center p-8 bg-gray-950">
+    <div class="relative flex items-center justify-center min-h-[400px]">
+      <div id="viewer-loading" class="flex flex-col items-center gap-3">
+        <span class="material-symbols-outlined text-primary text-5xl spin">sync</span>
+        <p class="text-gray-400 text-sm">Cargando página...</p>
+      </div>
+      <img id="viewer-img" src="" alt="Página PDF"
+        class="hidden shadow-2xl rounded-lg border border-gray-700"
+        style="max-width:90vw; max-height:calc(100vh - 200px);"/>
+    </div>
+  </div>
+
+  <!-- Footer visor -->
+  <div class="px-6 py-2 bg-gray-900 border-t border-gray-800 shrink-0 flex items-center justify-between">
+    <p class="text-gray-500 text-[11px]">Los cambios se guardan automáticamente en el archivo. Usa las flechas del teclado para navegar.</p>
+    <div class="flex gap-1">
+      <button onclick="loadViewerPage(viewerCurrent-1)" class="text-gray-400 hover:text-white text-xs px-2 py-1 rounded hover:bg-gray-800">← Ant</button>
+      <button onclick="loadViewerPage(viewerCurrent+1)" class="text-gray-400 hover:text-white text-xs px-2 py-1 rounded hover:bg-gray-800">Sig →</button>
+    </div>
+  </div>
+</div>
 
 <script>
 // ── Estado ──────────────────────────────────────────────────────
 let orientacion = 'landscape';
-let switches = { ocr: true, deskew: true };
-let fileData = { total: 0, size: 0 };
+let switches    = { ocr: true, deskew: true };
+let fileData    = { total: 0, size: 0 };
 let pollInterval = null;
-let logCount = 0;
+let logCount    = 0;
+let viewerTotal = 0, viewerCurrent = 1, viewerPath = '';
+
+// ── Teclado visor ────────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (document.getElementById('viewer-modal').classList.contains('hidden')) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') loadViewerPage(viewerCurrent + 1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   loadViewerPage(viewerCurrent - 1);
+  if (e.key === 'Escape') closeViewer();
+});
 
 // ── Tabs ────────────────────────────────────────────────────────
 function goTab(name) {
   document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active','bg-primary','text-white'));
+  document.querySelectorAll('.tab-btn').forEach(el => {
+    el.classList.remove('active');
+    el.classList.add('text-gray-600','hover:bg-gray-200');
+  });
   document.getElementById('content-' + name).classList.add('active');
   const btn = document.getElementById('tab-' + name);
   btn.classList.add('active');
+  btn.classList.remove('text-gray-600','hover:bg-gray-200');
   if (name === 'process') updateSummary();
 }
 
-// ── Explorar archivo de salida ───────────────────────────────────
-async function browseSalida() {
-  try {
-    const res = await fetch('/api/browse-save');
-    const data = await res.json();
-    if (data.ruta) {
-      document.getElementById('input-salida').value = data.ruta;
-      const prev = document.getElementById('salida-preview');
-      if (prev) prev.textContent = data.ruta;
-      const ok = document.getElementById('salida-ok');
-      if (ok) ok.classList.remove('hidden');
-    }
-  } catch(e) {
-    alert('Error al abrir el diálogo de guardado.');
+// ── Diálogos nativos ─────────────────────────────────────────────
+let appMode = 'batch'; // 'batch' | 'single'
+
+function setModeBadge(mode, label) {
+  appMode = mode;
+  const badge = document.getElementById('mode-badge');
+  const icon  = document.getElementById('mode-icon');
+  const lbl   = document.getElementById('mode-label');
+  badge.classList.remove('hidden');
+  if (mode === 'batch') {
+    icon.textContent  = 'folder_copy';
+    icon.className    = 'material-symbols-outlined text-[16px] text-blue-600';
+    lbl.textContent   = 'Modo: Carpeta — se procesarán y unirán todos los PDFs encontrados';
+    lbl.className     = 'text-xs font-semibold text-blue-600';
+  } else {
+    icon.textContent  = 'picture_as_pdf';
+    icon.className    = 'material-symbols-outlined text-[16px] text-purple-600';
+    lbl.textContent   = 'Modo: PDF individual — se convertirá a texto buscable';
+    lbl.className     = 'text-xs font-semibold text-purple-600';
   }
 }
 
-// ── Explorar carpeta (abre diálogo nativo de Windows) ───────────
 async function browseFolder() {
   const errEl = document.getElementById('scan-error');
   errEl.classList.add('hidden');
-
   try {
-    // 1. Abre el diálogo de selección de carpeta via Flask+tkinter
-    const res = await fetch('/api/browse-folder');
+    const res  = await fetch('/api/browse-folder');
     const data = await res.json();
     if (data.error || !data.carpeta) {
-      errEl.textContent = data.error || 'No se seleccionó ninguna carpeta.';
-      errEl.classList.remove('hidden');
-      return;
+      errEl.textContent = data.error || 'No se seleccionó carpeta.';
+      errEl.classList.remove('hidden'); return;
     }
-
-    // 2. Pone la ruta en el campo y escanea automáticamente
     document.getElementById('input-carpeta').value = data.carpeta;
+    setModeBadge('batch', '');
     await scanFolder(data.carpeta);
-
   } catch(e) {
     errEl.textContent = 'Error al abrir el explorador.';
     errEl.classList.remove('hidden');
   }
 }
 
-// ── Escanear carpeta ────────────────────────────────────────────
-async function scanFolder(carpetaParam) {
-  const carpeta = carpetaParam || document.getElementById('input-carpeta').value.trim();
+async function browsePDF() {
   const errEl = document.getElementById('scan-error');
   errEl.classList.add('hidden');
-  if (!carpeta) { errEl.textContent = 'Selecciona una carpeta primero.'; errEl.classList.remove('hidden'); return; }
-
   try {
-    const res = await fetch('/api/scan-folder', {
-      method: 'POST', headers: {'Content-Type':'application/json'},
+    const res  = await fetch('/api/browse-pdf');
+    const data = await res.json();
+    if (data.error || !data.ruta) {
+      errEl.textContent = data.error || 'No se seleccionó ningún PDF.';
+      errEl.classList.remove('hidden'); return;
+    }
+    document.getElementById('input-carpeta').value = data.ruta;
+    setModeBadge('single', '');
+
+    // Mostrar el PDF seleccionado en la lista
+    fileData = { total: 1, size: data.tam_mb };
+    document.getElementById('file-count').textContent = '1 archivo';
+    document.getElementById('file-size').textContent  = data.tam_mb + ' MB';
+    const grid = document.getElementById('file-grid');
+    grid.innerHTML = `
+      <div class="bg-purple-50 border border-purple-200 rounded-lg p-3 flex items-center gap-2">
+        <span class="material-symbols-outlined text-purple-600 text-[18px]">picture_as_pdf</span>
+        <div class="overflow-hidden">
+          <p class="text-xs font-semibold truncate text-gray-800">${data.nombre}</p>
+          <p class="text-[10px] text-gray-400">${data.tam_mb} MB</p>
+        </div>
+      </div>`;
+    document.getElementById('file-list-section').classList.remove('hidden');
+  } catch(e) {
+    errEl.textContent = 'Error al abrir el explorador.';
+    errEl.classList.remove('hidden');
+  }
+}
+
+async function browseSalida() {
+  try {
+    const res  = await fetch('/api/browse-save');
+    const data = await res.json();
+    if (data.ruta) {
+      document.getElementById('input-salida').value = data.ruta;
+      const ok = document.getElementById('salida-ok');
+      if (ok) ok.classList.remove('hidden');
+      const prev = document.getElementById('salida-preview');
+      if (prev) prev.textContent = data.ruta;
+    }
+  } catch(e) { alert('Error al abrir el diálogo.'); }
+}
+
+async function scanFolder(carpetaParam) {
+  const carpeta = carpetaParam || document.getElementById('input-carpeta').value.trim();
+  const errEl   = document.getElementById('scan-error');
+  errEl.classList.add('hidden');
+  if (!carpeta) { errEl.textContent = 'Selecciona una carpeta primero.'; errEl.classList.remove('hidden'); return; }
+  try {
+    const res  = await fetch('/api/scan-folder', {
+      method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({ carpeta })
     });
     const data = await res.json();
@@ -444,7 +579,7 @@ async function scanFolder(carpetaParam) {
 
     fileData = { total: data.total, size: data.total_mb };
     document.getElementById('file-count').textContent = data.total + ' archivos';
-    document.getElementById('file-size').textContent = data.total_mb + ' MB total';
+    document.getElementById('file-size').textContent  = data.total_mb + ' MB total';
 
     const grid = document.getElementById('file-grid');
     grid.innerHTML = '';
@@ -466,152 +601,209 @@ async function scanFolder(carpetaParam) {
   }
 }
 
-// ── Orientación ─────────────────────────────────────────────────
+// ── Orientación ──────────────────────────────────────────────────
 function selectOrientacion(val) {
   orientacion = val;
   ['landscape','portrait','auto'].forEach(v => {
-    const btn = document.getElementById('btn-' + v);
-    const icon = btn.querySelector('.material-symbols-outlined');
+    const btn   = document.getElementById('btn-' + v);
+    const icon  = btn.querySelector('.material-symbols-outlined');
     const label = btn.querySelector('span:last-child');
-    if (v === val) {
-      btn.className = 'flex-1 border-2 border-primary bg-primary/5 rounded-lg p-3 text-center transition-all';
-      icon.className = 'material-symbols-outlined text-primary text-2xl block mb-1';
-      label.className = 'text-xs font-semibold text-primary';
-    } else {
-      btn.className = 'flex-1 border-2 border-gray-200 rounded-lg p-3 text-center transition-all hover:border-primary/50';
-      icon.className = 'material-symbols-outlined text-gray-400 text-2xl block mb-1';
-      label.className = 'text-xs font-semibold text-gray-400';
-    }
+    const active = v === val;
+    btn.className   = `flex-1 border-2 ${active?'border-primary bg-primary/5':'border-gray-200 hover:border-primary/50'} rounded-lg p-3 text-center transition-all`;
+    icon.className  = `material-symbols-outlined ${active?'text-primary':'text-gray-400'} text-2xl block mb-1`;
+    label.className = `text-xs font-semibold ${active?'text-primary':'text-gray-400'}`;
   });
 }
 
-// ── Switches ────────────────────────────────────────────────────
+// ── Switches ─────────────────────────────────────────────────────
 function toggleSwitch(name) {
   switches[name] = !switches[name];
-  const btn = document.getElementById('sw-' + name);
-  const knob = document.getElementById('sw-' + name + '-knob');
-  if (switches[name]) {
-    btn.style.background = '#003d9b';
-    knob.style.transform = 'translateX(20px)';
-  } else {
-    btn.style.background = '#d1d5db';
-    knob.style.transform = 'translateX(0)';
-  }
+  document.getElementById('sw-'+name).style.background = switches[name] ? '#003d9b' : '#d1d5db';
+  document.getElementById('sw-'+name+'-knob').style.transform = switches[name] ? 'translateX(20px)' : 'translateX(0)';
 }
 
-// ── Resumen ─────────────────────────────────────────────────────
+// ── Resumen ──────────────────────────────────────────────────────
 function updateSummary() {
-  document.getElementById('sum-files').textContent = fileData.total ? fileData.total + ' PDFs' : '—';
-  document.getElementById('sum-size').textContent  = fileData.size ? fileData.size + ' MB' : '—';
-  document.getElementById('sum-dpi').textContent   = document.getElementById('input-dpi').value;
-  const langMap = {spa:'Español',eng:'Inglés','spa+eng':'Esp + Eng',fra:'Francés',por:'Portugués'};
-  document.getElementById('sum-lang').textContent  = langMap[document.getElementById('input-idioma').value] || '—';
+  document.getElementById('sum-files').textContent  = fileData.total ? fileData.total+' PDFs' : '—';
+  document.getElementById('sum-size').textContent   = fileData.size  ? fileData.size+' MB'   : '—';
+  document.getElementById('sum-dpi').textContent    = document.getElementById('input-dpi').value;
+  const langMap = {spa:'Español',eng:'Inglés','spa+eng':'Esp+Eng',fra:'Francés',por:'Portugués'};
+  document.getElementById('sum-lang').textContent   = langMap[document.getElementById('input-idioma').value] || '—';
   const orientMap = {landscape:'Horizontal',portrait:'Vertical',auto:'Automático'};
   document.getElementById('sum-orient').textContent = orientMap[orientacion];
 }
 
-// ── Iniciar procesamiento ────────────────────────────────────────
+// ── Procesar ─────────────────────────────────────────────────────
 async function startProcessing() {
   const carpeta = document.getElementById('input-carpeta').value.trim();
   const salida  = document.getElementById('input-salida').value.trim();
-  if (!carpeta) { alert('Primero selecciona la carpeta de PDFs en el paso 1.'); return; }
-  if (!salida)  { alert('Indica la ruta del archivo de salida en Configuración.'); return; }
+  if (!carpeta) { alert('Primero selecciona la carpeta de PDFs.'); return; }
+  if (!salida)  { alert('Primero selecciona el archivo de salida.'); return; }
 
-  // Reset UI
   document.getElementById('log-container').innerHTML = '';
   document.getElementById('progress-bar').style.width = '0%';
   document.getElementById('progress-label').textContent = '0 / 0 archivos';
-  document.getElementById('progress-pct').textContent = '0%';
-  document.getElementById('current-file').textContent = '';
-  document.getElementById('btn-download').classList.add('hidden');
-  document.getElementById('status-badge').textContent = 'Procesando...';
-  document.getElementById('status-badge').className = 'text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full pulse-bar';
-  document.getElementById('footer-status').textContent = 'Procesando...';
-  document.getElementById('btn-start-icon').className = 'material-symbols-outlined spin';
+  document.getElementById('progress-pct').textContent   = '0%';
+  document.getElementById('current-file').textContent   = '';
+  document.getElementById('btn-review').classList.add('hidden');
+  document.getElementById('status-badge').textContent   = 'Procesando...';
+  document.getElementById('status-badge').className     = 'text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full pulse-bar';
+  document.getElementById('footer-status').textContent  = 'Procesando...';
   document.getElementById('btn-start-icon').textContent = 'sync';
+  document.getElementById('btn-start-icon').className   = 'material-symbols-outlined spin';
   document.getElementById('btn-start-text').textContent = 'Procesando...';
   document.getElementById('btn-start').disabled = true;
+  document.getElementById('summary-icon').textContent   = 'task';
   logCount = 0;
 
   try {
-    await fetch('/api/start', {
-      method: 'POST', headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({
-        carpeta, salida,
-        dpi: parseInt(document.getElementById('input-dpi').value),
-        idioma: document.getElementById('input-idioma').value,
-        orientacion,
-        hacer_ocr: switches.ocr,
-      })
+    const payload = {
+      salida,
+      dpi:       parseInt(document.getElementById('input-dpi').value),
+      idioma:    document.getElementById('input-idioma').value,
+      orientacion,
+      hacer_ocr: switches.ocr,
+    };
+    // Modo batch (carpeta) o single (PDF individual)
+    if (appMode === 'single') {
+      payload.pdf_path = carpeta;  // en modo single carpeta contiene la ruta del PDF
+    } else {
+      payload.carpeta = carpeta;
+    }
+    const endpoint = appMode === 'single' ? '/api/start-single' : '/api/start';
+    await fetch(endpoint, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
     });
     pollInterval = setInterval(pollStatus, 1000);
-  } catch(e) {
-    alert('Error al conectar con el servidor.');
-  }
+  } catch(e) { alert('Error al conectar con el servidor.'); }
 }
 
-// ── Poll status ──────────────────────────────────────────────────
 async function pollStatus() {
   try {
-    const res = await fetch('/api/status');
+    const res  = await fetch('/api/status');
     const data = await res.json();
 
-    // Log nuevas líneas
-    const logEl = document.getElementById('log-container');
+    const logEl  = document.getElementById('log-container');
     const newLogs = data.log.slice(logCount);
     newLogs.forEach(entry => {
       const p = document.createElement('p');
-      p.className = `text-xs mono log-${entry.tipo || 'info'} leading-5`;
+      p.className = `text-xs mono log-${entry.tipo||'info'} leading-5`;
       p.textContent = entry.msg;
       logEl.appendChild(p);
       logCount++;
     });
     logEl.scrollTop = logEl.scrollHeight;
 
-    // Progreso
     if (data.total > 0) {
       const pct = Math.round((data.progress / data.total) * 100);
-      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-bar').style.width   = pct + '%';
       document.getElementById('progress-label').textContent = `${data.progress} / ${data.total} archivos`;
-      document.getElementById('progress-pct').textContent = pct + '%';
+      document.getElementById('progress-pct').textContent   = pct + '%';
     }
-    if (data.current_file) {
+    if (data.current_file)
       document.getElementById('current-file').textContent = '→ ' + data.current_file;
-    }
 
-    // Terminó
     if (data.done) {
       clearInterval(pollInterval);
       document.getElementById('status-badge').textContent = '✓ Completado';
-      document.getElementById('status-badge').className = 'text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full';
+      document.getElementById('status-badge').className   = 'text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full';
       document.getElementById('footer-status').textContent = '✓ PDF generado exitosamente';
-      document.getElementById('btn-start-icon').className = 'material-symbols-outlined';
       document.getElementById('btn-start-icon').textContent = 'check_circle';
+      document.getElementById('btn-start-icon').className   = 'material-symbols-outlined';
       document.getElementById('btn-start-text').textContent = 'Completado';
       document.getElementById('btn-start').disabled = false;
-      document.getElementById('btn-download').classList.remove('hidden');
-      document.getElementById('summary-icon').textContent = 'check_circle';
-      document.getElementById('progress-bar').style.width = '100%';
+      document.getElementById('btn-review').classList.remove('hidden');
+      document.getElementById('summary-icon').textContent  = 'check_circle';
+      document.getElementById('progress-bar').style.width  = '100%';
     }
 
-    // Error
     if (data.error) {
       clearInterval(pollInterval);
-      document.getElementById('status-badge').textContent = '✗ Error';
-      document.getElementById('status-badge').className = 'text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full';
-      document.getElementById('footer-status').textContent = 'Error: ' + data.error;
-      document.getElementById('btn-start-icon').className = 'material-symbols-outlined';
+      document.getElementById('status-badge').textContent   = '✗ Error';
+      document.getElementById('status-badge').className     = 'text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full';
+      document.getElementById('footer-status').textContent  = 'Error: ' + data.error;
       document.getElementById('btn-start-icon').textContent = 'play_circle';
+      document.getElementById('btn-start-icon').className   = 'material-symbols-outlined';
       document.getElementById('btn-start-text').textContent = 'Reintentar';
       document.getElementById('btn-start').disabled = false;
     }
-  } catch(e) { /* ignorar errores de red temporales */ }
+  } catch(e) {}
 }
 
-// ── Descargar ────────────────────────────────────────────────────
-function downloadResult() {
-  window.location.href = '/api/download';
+// ── VISOR PDF ─────────────────────────────────────────────────────
+async function openViewer() {
+  const res  = await fetch('/api/viewer/pages');
+  const data = await res.json();
+  if (data.error) { alert('Error: ' + data.error); return; }
+  viewerTotal   = data.total;
+  viewerCurrent = 1;
+  viewerPath    = data.path;
+  document.getElementById('viewer-total').textContent = data.total;
+  document.getElementById('viewer-path').textContent  = data.path;
+  document.getElementById('viewer-modal').classList.remove('hidden');
+  loadViewerPage(1);
+}
+
+function closeViewer() {
+  document.getElementById('viewer-modal').classList.add('hidden');
+  showToast('✓ Revisión guardada correctamente');
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.querySelector('span:last-child').textContent = msg;
+  toast.classList.remove('opacity-0', 'translate-y-4');
+  toast.classList.add('opacity-100', 'translate-y-0');
+  setTimeout(() => {
+    toast.classList.remove('opacity-100', 'translate-y-0');
+    toast.classList.add('opacity-0', 'translate-y-4');
+  }, 3500);
+}
+
+async function loadViewerPage(num) {
+  if (num < 1 || num > viewerTotal) return;
+  viewerCurrent = num;
+  document.getElementById('viewer-page-num').textContent = num;
+  document.getElementById('viewer-img').classList.add('hidden');
+  document.getElementById('viewer-loading').classList.remove('hidden');
+
+  const res  = await fetch(`/api/viewer/page/${num}`);
+  const data = await res.json();
+  if (data.error) { alert('Error: ' + data.error); return; }
+
+  const img = document.getElementById('viewer-img');
+  img.onload = () => {
+    document.getElementById('viewer-loading').classList.add('hidden');
+    img.classList.remove('hidden');
+  };
+  img.src = 'data:image/jpeg;base64,' + data.img;
+}
+
+async function rotatePage(degrees) {
+  document.getElementById('viewer-img').classList.add('hidden');
+  document.getElementById('viewer-loading').classList.remove('hidden');
+
+  const res  = await fetch('/api/viewer/rotate', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ page: viewerCurrent, degrees })
+  });
+  const data = await res.json();
+  if (data.error) { alert('Error al rotar: ' + data.error); return; }
+  loadViewerPage(viewerCurrent);
+}
+
+function openInExplorer() {
+  fetch('/api/viewer/open-folder');
 }
 </script>
+
+<!-- Toast notificación -->
+<div id="toast"
+  class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[200] bg-gray-900 text-white text-sm font-semibold px-6 py-3 rounded-xl shadow-2xl border border-gray-700 items-center gap-2 transition-all duration-300 opacity-0 translate-y-4 flex">
+  <span class="material-symbols-outlined text-green-400 text-[18px]">check_circle</span>
+  <span></span>
+</div>
+
 </body>
 </html>
